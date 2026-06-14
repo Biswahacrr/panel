@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cockrodail Panel - Premium Security</title>
+    <style>
+        /* Reset and Full Screen Centering */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body, html {
+            height: 100%;
+            background-color: #050811;
+            color: #58a6ff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+        
+        /* Premium Cyber Container Centered Perfectly */
+        .box { 
+            border: 2px solid #00f2ff; 
+            box-shadow: 0 0 25px rgba(0, 242, 255, 0.4), inset 0 0 15px rgba(0, 242, 255, 0.1); 
+            padding: 35px 25px; 
+            border-radius: 15px; 
+            background: #0b111e; 
+            max-width: 380px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: panelGlow 4s infinite alternate;
+        }
+        @keyframes panelGlow {
+            0% { border-color: #00f2ff; box-shadow: 0 0 20px rgba(0, 242, 255, 0.3); }
+            100% { border-color: #0055ff; box-shadow: 0 0 30px rgba(0, 85, 255, 0.5); }
+        }
+
+        .page { display: none; max-height: 450px; overflow-y: auto; padding-right: 5px; } 
+        .active { display: block; } 
+
+        /* Scrollbar Styling for Premium Look */
+        .page::-webkit-scrollbar { width: 5px; }
+        .page::-webkit-scrollbar-track { background: #0d1117; }
+        .page::-webkit-scrollbar-thumb { background: #00f2ff; border-radius: 10px; }
+        
+        /* Premium Stylish Typography */
+        .premium-title {
+            font-size: 28px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 10px #00f2ff, 0 0 20px #00f2ff, 0 0 40px #0055ff;
+            margin-bottom: 5px;
+            font-style: italic;
+        }
+        .premium-dev {
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #00ffcc;
+            text-shadow: 0 0 8px rgba(0, 255, 204, 0.6);
+            margin-bottom: 25px;
+        }
+        .lock-title { 
+            color: #ff3333; 
+            font-weight: 800; 
+            text-shadow: 0 0 10px #ff3333; 
+            font-size: 22px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* Input Fields */
+        input { 
+            display: block; 
+            margin: 15px auto; 
+            padding: 14px; 
+            width: 95%; 
+            background: #070b14; 
+            border: 1px solid #0055ff; 
+            color: white; 
+            border-radius: 8px; 
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+            text-align: center;
+        }
+        input:focus { border-color: #00f2ff; box-shadow: 0 0 10px rgba(0, 242, 255, 0.5); }
+        
+        /* Action Buttons */
+        button { 
+            background: linear-gradient(45deg, #0055ff, #00f2ff);
+            color: black; 
+            border: none; 
+            padding: 12px 25px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            border-radius: 8px; 
+            box-shadow: 0 0 12px rgba(0, 242, 255, 0.5);
+            margin: 10px 5px;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: 0.3s;
+            width: 95%;
+        }
+        button:hover { transform: scale(1.02); box-shadow: 0 0 18px #00f2ff; }
+        
+        .msg { margin-top: 15px; font-weight: bold; font-size: 14px; letter-spacing: 0.5px; }
+        .timer-status { font-size: 15px; color: #ffaa00; margin: 20px 0; font-weight: 600; }
+        
+        /* Final Key Page Component */
+        .dev-img { width: 100px; height: 100px; border-radius: 50%; border: 3px solid #00ffcc; margin-bottom: 15px; box-shadow: 0 0 15px #00ffcc; object-fit: cover; }
+        .key-box { background: #070b14; padding: 12px; border-radius: 8px; margin: 12px 0; border: 1px dashed #00f2ff; }
+        .copy-btn { width: auto; padding: 6px 15px; font-size: 12px; background: #21262d; color: #00f2ff; box-shadow: none; border: 1px solid #00f2ff; margin-top: 8px;}
+        
+        /* Extra spacing to force scrolling on lock pages */
+        .scroll-space { height: 120px; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        
+        <div id="page-login" class="page active">
+            <h1 class="premium-title">Cockrodail Panel</h1>
+            <p class="premium-dev">BY: BISWAJIT</p>
+            
+            <input type="text" id="userInput" placeholder="Enter Username">
+            <input type="password" id="passInput" placeholder="Enter Password">
+            
+            <button onclick="loginProcess()">LOGIN PANEL</button>
+            <button onclick="startLockSystem('page-lock1', 1)" style="background: linear-gradient(45deg, #ff5500, #ffaa00); box-shadow: 0 0 12px rgba(255, 170, 0, 0.4); margin-top: 15px;">GENERATE KEY</button>
+            
+            <div id="statusMessage" class="msg"></div>
+        </div>
+
+        <div id="page-lock1" class="page">
+            <h2 class="lock-title">SECURITY LOCK 1/5</h2>
+            <div id="status-l1" class="timer-status">Please wait...</div>
+            <div class="scroll-space"></div>
+            <button id="btn-l1" style="display:none;" onclick="startLockSystem('page-lock2', 2)">CONTINUE TO LOCK 2</button>
+        </div>
+
+        <div id="page-lock2" class="page">
+            <h2 class="lock-title">SECURITY LOCK 2/5</h2>
+            <div id="status-l2" class="timer-status">Please wait...</div>
+            <div class="scroll-space"></div>
+            <button id="btn-l2" style="display:none;" onclick="startLockSystem('page-lock3', 3)">CONTINUE TO LOCK 3</button>
+        </div>
+
+        <div id="page-lock3" class="page">
+            <h2 class="lock-title">SECURITY LOCK 3/5</h2>
+            <div id="status-l3" class="timer-status">Please wait...</div>
+            <div class="scroll-space"></div>
+            <button id="btn-l3" style="display:none;" onclick="startLockSystem('page-lock4', 4)">CONTINUE TO LOCK 4</button>
+        </div>
+
+        <div id="page-lock4" class="page">
+            <h2 class="lock-title">SECURITY LOCK 4/5</h2>
+            <div id="status-l4" class="timer-status">Please wait...</div>
+            <div class="scroll-space"></div>
+            <button id="btn-l4" style="display:none;" onclick="startLockSystem('page-lock5', 5)">CONTINUE TO FINAL LOCK</button>
+        </div>
+
+        <div id="page-lock5" class="page">
+            <h2 class="lock-title">SECURITY LOCK 5/5</h2>
+            <div id="status-l5" class="timer-status">Please wait...</div>
+            <div class="scroll-space"></div>
+            <button id="btn-l5" style="display:none;" onclick="generateKeyAndShowFinal()">UNLOCK & GENERATE KEY</button>
+        </div>
+
+        <div id="page-final" class="page">
+            <img src="developer.jpg" alt="Developer" class="dev-img" onerror="this.src='https://via.placeholder.com/100/0b111e/00ffcc?text=Biswajit'">
+            <h1 class="premium-title" style="font-size: 22px;">Cockrodail Panel</h1>
+            <p class="premium-dev" style="margin-bottom:15px;">BY: BISWAJIT</p>
+            
+            <div class="key-box">
+                <p style="font-size:13px; color:#8b949e;">USERNAME</p>
+                <p id="uTxt" style="color:#00ffcc; font-weight:bold; font-size:16px; margin-top:3px;"></p>
+                <button class="copy-btn" onclick="copyTxt('uTxt')">COPY USERNAME</button>
+            </div>
+            
+            <div class="key-box">
+                <p style="font-size:13px; color:#8b949e;">PASSWORD</p>
+                <p id="pTxt" style="color:#00ffcc; font-weight:bold; font-size:16px; margin-top:3px;"></p>
+                <button class="copy-btn" onclick="copyTxt('pTxt')">COPY PASSWORD</button>
+            </div>
+            
+            <p style="color: #ffaa00; font-weight: bold; font-size: 13px; margin: 15px 0;">Key Expired Time: <span id="timeTxt"></span></p>
+            
+            <button style="background: linear-gradient(45deg, #00ffcc, #0055ff); color: black;" onclick="showPage('page-login')">GO TO HOME PAGE</button>
+        </div>
+
+    </div>
+
+<script>
+    // Universal Page Navigator
+    function showPage(pageId) {
+        var pages = document.querySelectorAll('.page');
+        pages.forEach(function(p) { p.classList.remove('active'); });
+        document.getElementById(pageId).classList.add('active');
+    }
+
+    // Invisible Timer Logic for Lock Pages
+    function startLockSystem(pageId, lockNumber) {
+        showPage(pageId);
+        
+        // Dynamic elements target selection
+        var statusText = document.getElementById("status-l" + lockNumber);
+        var actionBtn = document.getElementById("btn-l" + lockNumber);
+        
+        // Reset states just in case
+        statusText.innerText = "Please wait...";
+        statusText.style.color = "#ffaa00";
+        actionBtn.style.display = "none";
+        
+        // Invisible 15 seconds timer background trigger
+        setTimeout(function() {
+            statusText.innerText = "Please scroll down and continue";
+            statusText.style.color = "#00ffcc";
+            actionBtn.style.display = "block"; // Button dynamic visibility appearance
+        }, 15000); // 15000ms = 15 Seconds
+    }
+
+    // Random Dynamic Key Generator Setup
+    function generateKeyAndShowFinal() {
+        const userFormats = ["Biswajit-Rabha", "Biswajit-hacrr"];
+        var randomUser = userFormats[Math.floor(Math.random() * userFormats.length)];
+        var randomPass = "Biswa-" + Math.floor(1000 + Math.random() * 9000);
+        
+        const validDurations = [
+            { m: 2, label: "2 minutes" }, { m: 5, label: "5 minutes" }, { m: 7, label: "7 minutes" },
+            { m: 10, label: "10 minutes" }, { m: 15, label: "15 minutes" }, { m: 25, label: "25 minutes" },
+            { m: 40, label: "40 minutes" }, { m: 60, label: "1 hour" }, { m: 300, label: "5 hours" },
+            { m: 600, label: "10 hours" }, { m: 1440, label: "24 hours" }
+        ];
+        
+        var selectedTime = validDurations[Math.floor(Math.random() * validDurations.length)];
+        var calculatedExpiry = new Date().getTime() + (selectedTime.m * 60 * 1000);
+        
+        // Web Local Storage saving synchronization
+        localStorage.setItem("active_user", randomUser);
+        localStorage.setItem("active_pass", randomPass);
+        localStorage.setItem("key_expiry", calculatedExpiry);
+        
+        // Display inside DOM
+        document.getElementById("uTxt").innerText = randomUser;
+        document.getElementById("pTxt").innerText = randomPass;
+        document.getElementById("timeTxt").innerText = selectedTime.label;
+        
+        showPage('page-final');
+    }
+
+    // App Authentication Engine
+    function loginProcess() {
+        var enteredUser = document.getElementById("userInput").value;
+        var enteredPass = document.getElementById("passInput").value;
+        var msg = document.getElementById("statusMessage");
+        
+        var savedUser = localStorage.getItem("active_user");
+        var savedPass = localStorage.getItem("active_pass");
+        var savedExpiry = localStorage.getItem("key_expiry");
+        
+        if (!savedUser || !savedPass) {
+            msg.innerText = "username password is wrong";
+            msg.style.color = "#ff3333";
+            return;
+        }
+        
+        // Milliseconds validation validation check
+        if (new Date().getTime() > parseInt(savedExpiry)) {
+            msg.innerText = "username password is expired";
+            msg.style.color = "#ffaa00";
+            return;
+        }
+        
+        if (enteredUser === savedUser && enteredPass === savedPass) {
+            msg.innerText = "your username password is correct";
+            msg.style.color = "#00ffcc";
+            
+            // Native Bridge activation endpoint call trigger
+            if (window.Android && typeof window.Android.onLoginSuccess === "function") {
+                window.Android.onLoginSuccess();
+            }
+        } else {
+            msg.innerText = "username password is wrong";
+            msg.style.color = "#ff3333";
+        }
+    }
+
+    // Clipboard Copy Action Script
+    function copyTxt(elementId) {
+        var targetText = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(targetText).then(function() {
+            alert("Copied Successfully!");
+        });
+    }
+</script>
+
+</body>
+</html>
