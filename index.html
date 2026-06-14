@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cockrodail Panel - Security System</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            background-color: #0d1117; 
+            color: #58a6ff; 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            padding: 20px; 
+            margin: 0;
+        }
+        .box { 
+            border: 2px solid #00f2ff; 
+            box-shadow: 0 0 15px #00f2ff; 
+            padding: 30px; 
+            display: inline-block; 
+            border-radius: 10px; 
+            background: #161b22; 
+            max-width: 400px;
+            width: 100%;
+            margin-top: 50px;
+        }
+        .page { display: none; } /* Default sabhi hidden rahenge */
+        .active { display: block; } /* Jo page active hoga wo dikhega */
+        
+        input { 
+            display: block; 
+            margin: 15px auto; 
+            padding: 12px; 
+            width: 90%; 
+            background: #0d1117; 
+            border: 1px solid #00f2ff; 
+            color: white; 
+            border-radius: 5px; 
+            font-size: 16px;
+        }
+        button { 
+            background: #00f2ff; 
+            color: black; 
+            border: none; 
+            padding: 12px 25px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            border-radius: 5px; 
+            box-shadow: 0 0 10px #00f2ff;
+            margin: 10px 5px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        button:hover { background: #00bcd4; }
+        .msg { margin-top: 15px; font-weight: bold; font-size: 15px; }
+        
+        /* Lock & Final Page Styles */
+        .lock-title { color: #ff3333; font-weight: bold; text-shadow: 0 0 5px #ff3333; }
+        .dev-img { width: 120px; height: 120px; border-radius: 50%; border: 3px solid #00f2ff; margin-bottom: 15px; object-fit: cover; }
+        .key-box { background: #0d1117; padding: 10px; border-radius: 5px; margin: 10px 0; border: 1px dashed #00f2ff; }
+    </style>
+</head>
+<body>
+
+    <div id="page-login" class="box page active">
+        <h2>Cockrodail Panel</h2>
+        <p style="color: #8b949e;">Developer: Biswajit</p>
+        
+        <input type="text" id="userInput" placeholder="Enter Username">
+        <input type="password" id="passInput" placeholder="Enter Password">
+        
+        <button onclick="loginProcess()">LOGIN</button>
+        <br><br>
+        <button onclick="showPage('page-lock1')" style="background: #ffaa00; box-shadow: 0 0 10px #ffaa00;">GENERATE USERNAME & PASSWORD</button>
+        
+        <div id="statusMessage" class="msg"></div>
+    </div>
+
+    <div id="page-lock1" class="box page">
+        <h2 class="lock-title">LOCK PAGE 1/5</h2>
+        <p>Complete the task or click below to pass this security lock.</p>
+        <button onclick="showPage('page-lock2')">NEXT LOCK (2/5)</button>
+    </div>
+
+    <div id="page-lock2" class="box page">
+        <h2 class="lock-title">LOCK PAGE 2/5</h2>
+        <p>Please wait 5 seconds or click Next to bypass.</p>
+        <button onclick="showPage('page-lock3')">NEXT LOCK (3/5)</button>
+    </div>
+
+    <div id="page-lock3" class="box page">
+        <h2 class="lock-title">LOCK PAGE 3/5</h2>
+        <p>Verify that you are a human and not a bot.</p>
+        <button onclick="showPage('page-lock4')">NEXT LOCK (4/5)</button>
+    </div>
+
+    <div id="page-lock4" class="box page">
+        <h2 class="lock-title">LOCK PAGE 4/5</h2>
+        <p>Almost there! Press the button to continue.</p>
+        <button onclick="showPage('page-lock5')">NEXT LOCK (5/5)</button>
+    </div>
+
+    <div id="page-lock5" class="box page">
+        <h2 class="lock-title">LOCK PAGE 5/5</h2>
+        <p>This is the final verification lock page.</p>
+        <button onclick="generateKeyAndShowFinal()">UNLOCK & GENERATE KEY</button>
+    </div>
+
+    <div id="page-final" class="box page">
+        <img src="developer.jpg" alt="Developer Image" class="dev-img" onerror="this.src='https://via.placeholder.com/120?text=Biswajit'">
+        
+        <h2>Cockrodail Panel</h2>
+        <p style="color: #8b949e; margin-bottom: 20px;">Developer Name: Biswajit</p>
+        
+        <div class="key-box">
+            <p>Username: <span id="uTxt" style="color:#00ffcc; font-weight:bold;"></span></p>
+            <button onclick="copyTxt('uTxt')">Copy Username</button>
+        </div>
+        
+        <div class="key-box">
+            <p>Password: <span id="pTxt" style="color:#00ffcc; font-weight:bold;"></span></p>
+            <button onclick="copyTxt('pTxt')">Copy Password</button>
+        </div>
+        
+        <p style="color: #ffaa00; font-weight: bold; margin-top: 15px;">Key Expired Time: <span id="timeTxt"></span></p>
+        
+        <br>
+        <button style="background: #00ffcc; color: black; width: 100%; font-size: 16px;" onclick="showPage('page-login')">HOME PAGE</button>
+    </div>
+
+<script>
+    // System to Switch Pages smoothly
+    function showPage(pageId) {
+        // Sabhi pages ko hide karo
+        var pages = document.querySelectorAll('.page');
+        pages.forEach(function(p) {
+            p.classList.remove('active');
+        });
+        // Targeted page ko show karo
+        document.getElementById(pageId).classList.add('active');
+    }
+
+    // Dynamic Key Generation Logic
+    function generateKeyAndShowFinal() {
+        // Formats as requested
+        const userPrefixes = ["Biswajit-Rabha", "Biswajit-hacrr"];
+        // Randomly select username style
+        var randomUser = userPrefixes[Math.floor(Math.random() * userPrefixes.length)];
+        
+        // Password format: Biswa-XXXX (Random ending numbers)
+        var randomPass = "Biswa-" + Math.floor(1000 + Math.random() * 9000);
+        
+        // Available Expiry Times (in minutes for calculation)
+        const timesMap = [
+            { mins: 2, label: "2 minutes" },
+            { mins: 5, label: "5 minutes" },
+            { mins: 7, label: "7 minutes" },
+            { mins: 10, label: "10 minutes" },
+            { mins: 15, label: "15 minutes" },
+            { mins: 25, label: "25 minutes" },
+            { mins: 40, label: "40 minutes" },
+            { mins: 60, label: "1 hour" },
+            { mins: 300, label: "5 hours" },
+            { mins: 600, label: "10 hours" },
+            { mins: 1440, label: "24 hours" }
+        ];
+        
+        // Random expiry picker
+        var randomTimeObj = timesMap[Math.floor(Math.random() * timesMap.length)];
+        
+        // Calculate exact expiration timestamp
+        var expiryTimestamp = new Date().getTime() + (randomTimeObj.mins * 60 * 1000);
+        
+        // Save to localStorage so login form can validate it anytime
+        localStorage.setItem("active_user", randomUser);
+        localStorage.setItem("active_pass", randomPass);
+        localStorage.setItem("key_expiry", expiryTimestamp);
+        
+        // Populate Data into UI
+        document.getElementById("uTxt").innerText = randomUser;
+        document.getElementById("pTxt").innerText = randomPass;
+        document.getElementById("timeTxt").innerText = randomTimeObj.label;
+        
+        // Redirect to Final page view
+        showPage('page-final');
+    }
+
+    // Login Validation System
+    function loginProcess() {
+        var enteredUser = document.getElementById("userInput").value;
+        var enteredPass = document.getElementById("passInput").value;
+        var msg = document.getElementById("statusMessage");
+        
+        // Fetch values from storage
+        var savedUser = localStorage.getItem("active_user");
+        var savedPass = localStorage.getItem("active_pass");
+        var savedExpiry = localStorage.getItem("key_expiry");
+        
+        if (!savedUser || !savedPass) {
+            msg.innerText = "username password is wrong";
+            msg.style.color = "red";
+            return;
+        }
+        
+        // Check if Key is Expired
+        var currentTime = new Date().getTime();
+        if (currentTime > parseInt(savedExpiry)) {
+            msg.innerText = "username password is expired";
+            msg.style.color = "orange";
+            return;
+        }
+        
+        // Match Credentials
+        if (enteredUser === savedUser && enteredPass === savedPass) {
+            msg.innerText = "your username password is correct";
+            msg.style.color = "#00ffcc";
+            
+            // Trigger AIDE Pro Android WebView Interface to launch floating menu
+            if (window.Android && typeof window.Android.onLoginSuccess === "function") {
+                window.Android.onLoginSuccess();
+            }
+        } else {
+            msg.innerText = "username password is wrong";
+            msg.style.color = "red";
+        }
+    }
+
+    // Text Copy Handler
+    function copyTxt(elementId) {
+        var text = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(text).then(function() {
+            alert("Copied: " + text);
+        }).catch(function(err) {
+            alert("Failed to copy text");
+        });
+    }
+</script>
+
+</body>
+</html>
